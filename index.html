@@ -86,8 +86,20 @@
     .spec-box small { color: var(--muted); display: block; font-size: 0.8rem; }
     .spec-box strong { font-size: 1.1rem; color: var(--dark); }
     table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: #f1f5f9; color: var(--dark); }
+    .config-section { margin-top: 1.5rem; }
+    .config-section:first-child { margin-top: 0; }
+    .config-section h3 { color: var(--dark); margin-bottom: 0.5rem; border-left: 4px solid var(--primary); padding-left: 0.6rem; }
+    .note-box {
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      border-left: 4px solid var(--primary);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
     .fault-card {
       background: #fff7ed;
       border: 1px solid #ffedd5;
@@ -118,6 +130,7 @@
   <div class="container">
     <div class="tabs">
       <button class="tab-btn active" onclick="openTab('specs', this)">📊 Inverter Specs</button>
+      <button class="tab-btn" onclick="openTab('config', this)">⚙️ Configurations</button>
       <button class="tab-btn" onclick="openTab('wiring', this)">🔌 Wiring & Pinouts</button>
       <button class="tab-btn" onclick="openTab('faults', this)">⚠️ Fault Advisor</button>
     </div>
@@ -136,6 +149,139 @@
         </select>
       </div>
       <div id="specsOutput" class="specs-grid"></div>
+    </div>
+
+    <!-- CONFIGURATIONS PANEL -->
+    <div id="config" class="panel">
+      <div class="config-section">
+        <h3>1. HMI Quick Setup Sequence</h3>
+        <div class="note-box">
+          <strong>Flow:</strong> Inverter Time → CT/Meter Setting → Grid Code → Storage Mode → Battery Model
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Recommended / Default Values</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CT / Meter</strong></td>
+              <td>Standard CT: <code>ESCT-TA16-100A/50mA</code> | Location: <strong>Grid side</strong> | Direction: <strong>Forward</strong> | CT Ratio: <strong>2000:1</strong> (Default). Select <em>"No Meter"</em> if not connected to avoid alarms.</td>
+            </tr>
+            <tr>
+              <td><strong>Grid Code</strong></td>
+              <td>Select the grid code matching local utility regulations.</td>
+            </tr>
+            <tr>
+              <td><strong>Battery Model</strong></td>
+              <td>Select exact brand (e.g., <code>PYLON_LV</code>, <code>Dyness LV</code>, <code>B_BOX_LV BYD</code>). If on the compatible list but not shown, select <strong>Lithium Battery LV</strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="config-section">
+        <h3>2. Storage Modes (Work Mode)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Mode</th>
+              <th>PV Power Priority</th>
+              <th>Key Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Self-use</strong></td>
+              <td>Load &gt; Battery &gt; Grid</td>
+              <td>Best for maximizing self-consumption. Excess PV charges battery first; then exports to grid if <em>Allow Export</em> is ON.</td>
+            </tr>
+            <tr>
+              <td><strong>Selling first</strong></td>
+              <td>Load &gt; Grid &gt; Battery</td>
+              <td>Feeds excess PV to the grid first until export limit is met, then charges battery. <em>Do not use if export limit is 0.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Off grid</strong></td>
+              <td>Load &gt; Battery</td>
+              <td>For areas without grid or disconnected systems. Supplies backup load only.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box">
+          <strong>Export Calibration:</strong> Range -500W to +500W (Default: 20W) | <strong>Grid Peak Shaving:</strong> Default ON (2× rated power).
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>3. Battery SOC & Protection Settings</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Range / Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Battery Reserve</strong></td>
+              <td>5–95% (Default: 80%)</td>
+              <td>Stops discharging when SOC drops below this value (keeps reserve for backup).</td>
+            </tr>
+            <tr>
+              <td><strong>Over Discharge SOC</strong></td>
+              <td>5–40% (Default: 20%)</td>
+              <td>Battery stops discharging when SOC reaches this limit.</td>
+            </tr>
+            <tr>
+              <td><strong>Recovery SOC</strong></td>
+              <td>Over Discharge +1% to +20%</td>
+              <td>Battery resumes discharging once SOC reaches this value.</td>
+            </tr>
+            <tr>
+              <td><strong>Max Charge SOC</strong></td>
+              <td>Default: 100%</td>
+              <td>Maximum SOC the battery will charge up to.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box">
+          <strong>Important Rule:</strong> <code>Force Charge SOC &lt; Over Discharge SOC &lt; Recovery SOC</code> (otherwise settings may return an error).
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>4. Smart Port & Parallel System</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Configuration Guide</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Smart Port: Genset</strong></td>
+              <td>Select <em>Genset input</em>. Set Auto ON/OFF SOC thresholds (uses dry contact G-V Pin 3 &amp; 4).</td>
+            </tr>
+            <tr>
+              <td><strong>Smart Port: Smart Load</strong></td>
+              <td>Select <em>Smart load output</em>. Disconnects non-critical loads when battery SOC drops to OFF limit.</td>
+            </tr>
+            <tr>
+              <td><strong>Smart Port: AC Couple</strong></td>
+              <td>Select <em>AC couple input</em> for upgrading existing grid-tied PV inverters (uses Freq-Watt control).</td>
+            </tr>
+            <tr>
+              <td><strong>Parallel System (Max 6)</strong></td>
+              <td>First inverter = <strong>Master (ID: 1)</strong>. Others = Slave (ID: 2, 3...). Select Single-phase or Three-phase (L1/L2/L3). DIP switch 1/2 enabled at first &amp; last unit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <!-- WIRING PANEL -->
@@ -188,7 +334,7 @@
           <tr>
             <td><strong>Generator Dry Contact</strong></td>
             <td>12-Pin Block (G-V)</td>
-            <td>Pin 3 & Pin 4 (Open = Off, Short = Start Generator).</td>
+            <td>Pin 3 &amp; Pin 4 (Open = Off, Short = Start Generator).</td>
           </tr>
         </tbody>
       </table>
