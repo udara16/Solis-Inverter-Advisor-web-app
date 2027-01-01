@@ -46,7 +46,6 @@
 
     .container { max-width: 1120px; margin: 1.75rem auto; padding: 0 1rem; }
 
-    /* Clean Equal Navigation Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -77,12 +76,10 @@
       border-color: var(--primary);
       box-shadow: 0 4px 10px rgba(242, 101, 34, 0.28);
     }
-
     @media (max-width: 900px) {
       .tabs { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
     }
 
-    /* Main Panel */
     .panel {
       display: none;
       background: var(--card);
@@ -104,7 +101,6 @@
       line-height: 1.3;
     }
 
-    /* Perfectly Aligned Input Grids */
     .form-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -163,7 +159,6 @@
     .checkbox-row input { width: 17px; height: 17px; accent-color: var(--primary); cursor: pointer; }
     .checkbox-row label { margin: 0; font-weight: 500; cursor: pointer; font-size: 0.9rem; }
 
-    /* Balanced Summary Cards */
     .specs-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -190,7 +185,6 @@
     .spec-box small { color: var(--muted); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.2rem; }
     .spec-box strong { font-size: 1.05rem; color: var(--dark); font-weight: 700; }
 
-    /* Tables */
     .table-wrap { overflow-x: auto; margin-top: 0.6rem; border: 1px solid var(--border); border-radius: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { text-align: left; padding: 0.72rem 0.9rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
@@ -315,16 +309,6 @@
             <input type="number" id="desSunHours" value="4.5" min="2" max="8" step="0.1" oninput="calculateDesign()" />
           </div>
           <div class="form-group">
-            <label for="desPanelW">Solar Panel Wattage</label>
-            <select id="desPanelW" onchange="calculateDesign()">
-              <option value="450">450W</option>
-              <option value="550" selected>550W</option>
-              <option value="580">580W</option>
-              <option value="600">600W</option>
-              <option value="650">650W</option>
-            </select>
-          </div>
-          <div class="form-group">
             <label for="desBackupKwh">Battery Storage (kWh)</label>
             <select id="desBackupKwh" onchange="calculateDesign()">
               <option value="0">No Battery (Grid-ready)</option>
@@ -346,17 +330,50 @@
               <option value="8K">S6-EH1P8K-L-PLUS (8kW)</option>
             </select>
           </div>
+          <div class="form-group">
+            <label for="desStrings">PV String Count</label>
+            <select id="desStrings" onchange="calculateDesign()">
+              <option value="auto" selected>Auto (Match Inverter)</option>
+              <option value="1">1 String</option>
+              <option value="2">2 Strings (2 MPPT)</option>
+              <option value="3">3 Strings (8K Only)</option>
+              <option value="4">4 Strings (8K Only)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-section no-print">
+        <h3>2. Custom Solar Panel Details</h3>
+        <div class="form-grid-4">
+          <div class="form-group">
+            <label for="desPanelBrand">Panel Brand / Model</label>
+            <input type="text" id="desPanelBrand" value="Mono Half-Cut / Bifacial" placeholder="e.g., Jinko 580W" oninput="calculateDesign()" />
+          </div>
+          <div class="form-group">
+            <label for="desPanelW">Panel Wattage (W)</label>
+            <input type="number" id="desPanelW" value="550" min="100" max="1000" step="5" oninput="calculateDesign()" />
+          </div>
+          <div class="form-group">
+            <label for="desPanelCount">Panel Qty (Blank = Auto)</label>
+            <input type="number" id="desPanelCount" placeholder="Auto" min="1" max="100" oninput="calculateDesign()" />
+          </div>
+          <div class="form-group">
+            <label for="desPanelVoc">Panel Voc (V) / Safety Check</label>
+            <input type="number" id="desPanelVoc" value="49.8" min="15" max="100" step="0.1" oninput="calculateDesign()" />
+          </div>
         </div>
       </div>
 
       <div class="config-section">
-        <h3>2. Recommended System Summary</h3>
+        <h3>3. Recommended System Summary</h3>
         <div id="designSummary" class="specs-grid"></div>
         <div id="designWarning" class="status-box status-ok"></div>
+        <div id="stringCheck" class="status-box status-ok"></div>
       </div>
 
       <div class="config-section">
-        <h3>3. Bill of Materials (BOM)</h3>
+        <h3>4. Bill of Materials (BOM)</h3>
         <div class="table-wrap">
           <table>
             <thead>
@@ -583,305 +600,4 @@
       "4.6K": { pvMax: "7360 W", vMax: "500 V", mppt: "90–435 V (Full: 250–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "105 A", acOut: "4.6 kW (20.9A / 20.0A)", passthrough: "40.0 A", weight: "21.6 kg" },
       "5K": { pvMax: "8000 W", vMax: "500 V", mppt: "90–435 V (Full: 250–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "112 A", acOut: "5 kW (22.8A / 21.8A)", passthrough: "40.0 A", weight: "21.6 kg" },
       "6K": { pvMax: "9600 W", vMax: "500 V", mppt: "90–435 V (Full: 300–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "135 A", acOut: "6 kW (27.3A / 26.1A)", passthrough: "40.0 A", weight: "21.6 kg" },
-      "8K": { pvMax: "12800 W", vMax: "500 V", mppt: "90–435 V (Full: 200–435 V)", pvCurr: "32A / 32A (2/4 Strings)", batCurr: "190 A", acOut: "8 kW (36.4A / 34.8A)", passthrough: "50.0 A", weight: "22.2 kg" }
-    };
-
-    const faultsData = [
-      { code: "CAN Fail", desc: "Lost CAN communication between inverter and battery.", fix: "Check CAN cable condition, ensure it's plugged into the BMS port on both sides, and verify pinout (Pin 4 CAN-H, Pin 5 CAN-L)." },
-      { code: "BatName-FAIL", desc: "Wrong battery brand selection.", fix: "Confirm the selected battery model in Battery Setting matches your actual battery nameplate." },
-      { code: "NO-Battery", desc: "Battery is not connected.", fix: "Check battery power cables, breaker status, and measure voltage at the plug. Select 'No Battery' if operating without one." },
-      { code: "NO-Grid", desc: "Grid power is not detected.", fix: "Confirm whether the utility grid is down and check AC cable/breaker connections." },
-      { code: "OV-G-V01 / UN-G-V01", desc: "Grid voltage exceeds upper or lower limit.", fix: "Check if the power grid is abnormal, verify AC connections, and restart the system." },
-      { code: "OV-G-F01 / UN-G-F01", desc: "Grid frequency exceeds upper or lower limit.", fix: "Check utility grid stability and AC breaker wiring. Restart if needed." },
-      { code: "Over-Load", desc: "Backup load overload fault.", fix: "Reduce backup loads or remove high-inrush inductive loads connected to the backup port." },
-      { code: "OV-Vbatt / UN-Vbatt", desc: "Battery overvoltage or undervoltage detected.", fix: "Verify battery voltage (40–60V range) at the inverter terminals. Restart or contact battery manufacturer." },
-      { code: "OV-DC01 / OV-DC02", desc: "DC 1 or DC 2 input overvoltage.", fix: "Check if the PV string open-circuit voltage exceeds 500V max limit." },
-      { code: "OV-TEM", desc: "Module over temperature.", fix: "Check heatsink cleanliness, ambient temperature (max 60°C), and proper mounting clearances." },
-      { code: "PV ISO-PRO01 / 02", desc: "PV negative or positive ground fault.", fix: "Check PV string insulation and inspect DC cables for damage or moisture." },
-      { code: "ARC-FAULT (1041)", desc: "AFCI arc fault detected.", fix: "Turn off safely and verify all PV DC connections/MC4 plugs are tight and undamaged." },
-      { code: "LmtByEPM", desc: "Output power is limited by EPM/Meter.", fix: "Check export limit settings, meter/CT direction (arrow to grid), or external 3rd-party control." }
-    ];
-
-    let currentBomRows = [];
-
-    function openTab(id, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    function calculateDesign() {
-      const customer = document.getElementById('desCustomer').value.trim() || 'Solar Project';
-      const monthlyKwh = Math.max(50, +document.getElementById('desMonthlyKwh').value || 600);
-      const sunHours = Math.max(2, +document.getElementById('desSunHours').value || 4.5);
-      const panelW = +document.getElementById('desPanelW').value;
-      const batKwh = +document.getElementById('desBackupKwh').value;
-      const override = document.getElementById('desInverterOverride').value;
-
-      const dailyKwh = monthlyKwh / 30;
-      const systemLossFactor = 0.80;
-      const requiredPvW = (dailyKwh / (sunHours * systemLossFactor)) * 1000;
-      const panelCount = Math.ceil(requiredPvW / panelW);
-      const actualPvW = panelCount * panelW;
-      const estMonthlyGen = Math.round((actualPvW / 1000) * sunHours * systemLossFactor * 30);
-
-      let recModel = '8K';
-      if (override !== 'auto') {
-        recModel = override;
-      } else {
-        const order = ['3K', '3.6K', '4.6K', '5K', '6K', '8K'];
-        recModel = order.find(m => actualPvW <= modelMaxPv[m]) || '8K';
-      }
-
-      const maxPvForModel = modelMaxPv[recModel];
-      const maxStr = modelStrings[recModel];
-      const batModules = Math.round(batKwh / 5.12);
-      const batCable = (recModel === '8K') ? '1AWG (R60-8)' : '2AWG (R38-8)';
-      const estPvCableM = Math.max(20, Math.ceil(panelCount * 3.5));
-
-      document.getElementById('printMeta').textContent = `Project: ${customer} | Date: ${new Date().toLocaleDateString()}`;
-
-      document.getElementById('designSummary').innerHTML = `
-        <div class="spec-box"><small>Recommended Inverter</small><strong>S6-EH1P${recModel}-L-PLUS</strong></div>
-        <div class="spec-box"><small>Solar Array Size</small><strong>${(actualPvW/1000).toFixed(2)} kWp (${panelCount}× ${panelW}W)</strong></div>
-        <div class="spec-box"><small>Est. Monthly Generation</small><strong>~${estMonthlyGen} kWh/mo</strong></div>
-        <div class="spec-box"><small>Battery Bank</small><strong>${batKwh > 0 ? batKwh + ' kWh (' + batModules + '× 5.12kWh)' : 'No Battery'}</strong></div>
-        <div class="spec-box"><small>Max PV Input (Model)</small><strong>${maxPvForModel} W (${maxStr} Strings)</strong></div>
-        <div class="spec-box"><small>Battery Cable Size</small><strong>${batCable}</strong></div>
-      `;
-
-      const warnBox = document.getElementById('designWarning');
-      if (actualPvW > maxPvForModel) {
-        warnBox.className = 'status-box status-err';
-        warnBox.textContent = `⚠️ Array (${actualPvW}W) exceeds recommended max PV (${maxPvForModel}W) for S6-EH1P${recModel}-L-PLUS. Consider selecting a larger model or parallel setup.`;
-      } else {
-        warnBox.className = 'status-box status-ok';
-        warnBox.textContent = `✅ Design within S6-EH1P${recModel}-L-PLUS limits (${actualPvW}W ≤ ${maxPvForModel}W max recommended PV).`;
-      }
-
-      currentBomRows = [
-        { item: `Solis Hybrid Inverter`, spec: `S6-EH1P${recModel}-L-PLUS (Single Phase, 40–60V Batt)`, qty: 1, unit: 'Nos' },
-        { item: `Solar PV Modules`, spec: `${panelW}W Mono Half-Cut / Bifacial`, qty: panelCount, unit: 'Nos' },
-        { item: `Mounting Structure`, spec: `Aluminum Rails, Clamps, Brackets & Fasteners`, qty: 1, unit: 'Set' },
-        { item: `PV DC Cable`, spec: `4.0–6.0 mm² (12–10AWG) UV-Resistant Solar Cable`, qty: estPvCableM, unit: 'Meters' },
-        { item: `MC4 DC Connectors`, spec: `Compatible Male/Female Pairs`, qty: maxStr, unit: 'Pairs' },
-        { item: `CT Sensor (Included)`, spec: `ESCT-TA16-100A/50mA (5m Cable, COM3)`, qty: 1, unit: 'Nos' },
-        { item: `AC Grid / Backup Breaker`, spec: `2-Pole 100A Type C (MCB/RCCB per local code)`, qty: 2, unit: 'Nos' },
-        { item: `AC Grid / Backup Cable`, spec: `Grid: 8–6AWG | Backup: 10–6AWG Copper`, qty: 20, unit: 'Meters' },
-        { item: `Earth / Grounding Cable`, spec: `≥ 4mm² Copper with M4 OT Ring Terminal`, qty: 10, unit: 'Meters' }
-      ];
-
-      if (batKwh > 0) {
-        currentBomRows.splice(2, 0,
-          { item: `Lithium Battery Module`, spec: `51.2V 100Ah (5.12kWh) LiFePO4 (CAN/BMS)`, qty: batModules, unit: 'Nos' },
-          { item: `Battery Power Cable`, spec: `${batCable} Red/Black`, qty: 4, unit: 'Meters' },
-          { item: `Battery DC Breaker`, spec: `Recommended 300A DC Breaker (70V/300A Fuse ref)`, qty: 1, unit: 'Nos' },
-          { item: `BMS CAN Comm Cable`, spec: `CAT5/6 RJ45 (Pin 4 CAN-H, Pin 5 CAN-L)`, qty: 1, unit: 'Nos' }
-        );
-      }
-
-      document.getElementById('bomTableBody').innerHTML = currentBomRows.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${r.item}</strong></td>
-          <td>${r.spec}</td>
-          <td>${r.qty}</td>
-          <td>${r.unit}</td>
-        </tr>
-      `).join('');
-    }
-
-    function exportBomPdf() {
-      const prevTitle = document.title;
-      const customer = document.getElementById('desCustomer').value.trim().replace(/\s+/g, '_') || 'Solis_BOM';
-      document.title = `${customer}_WIHASO_BOM`;
-      window.print();
-      setTimeout(() => { document.title = prevTitle; }, 500);
-    }
-
-    function copyBomText() {
-      const customer = document.getElementById('desCustomer').value.trim() || 'Solar Project';
-      let txt = `=== WIHASO Innovation (Pvt) Ltd. — BOM ===\n`;
-      txt += `Project: ${customer}\nby Udara Dissanayaka\n\n`;
-      currentBomRows.forEach((r, i) => {
-        txt += `${i + 1}. ${r.item} — ${r.spec} | Qty: ${r.qty} ${r.unit}\n`;
-      });
-      navigator.clipboard.writeText(txt).then(() => {
-        const el = document.getElementById('bomNotice');
-        el.textContent = 'BOM copied to clipboard!';
-        el.style.display = 'block';
-        setTimeout(() => { el.style.display = 'none'; }, 2500);
-      });
-    }
-
-    function syncModelLimits() {
-      const m = document.getElementById('cfgModel').value;
-      const maxA = modelMaxCurr[m];
-      const chg = document.getElementById('cfgChgCurr');
-      const dis = document.getElementById('cfgDisCurr');
-      chg.max = maxA; dis.max = maxA;
-      if (+chg.value > maxA) chg.value = maxA;
-      if (+dis.value > maxA) dis.value = maxA;
-    }
-
-    function toggleSmartInputs() {
-      const mode = document.getElementById('cfgSmartPort').value;
-      const show = (mode === 'Genset input' || mode === 'Smart load output');
-      document.getElementById('smartOnGroup').style.display = show ? 'flex' : 'none';
-      document.getElementById('smartOffGroup').style.display = show ? 'flex' : 'none';
-    }
-
-    function getCurrentConfig() {
-      return {
-        model: document.getElementById('cfgModel').value,
-        mode: document.getElementById('cfgMode').value,
-        exportPower: +document.getElementById('cfgExportPower').value,
-        exportCal: +document.getElementById('cfgExportCal').value,
-        allowExport: document.getElementById('cfgAllowExport').checked,
-        gridCharge: document.getElementById('cfgGridCharge').checked,
-        peakShaving: document.getElementById('cfgPeakShaving').checked,
-        batType: document.getElementById('cfgBatType').value,
-        chgCurr: +document.getElementById('cfgChgCurr').value,
-        disCurr: +document.getElementById('cfgDisCurr').value,
-        reserve: +document.getElementById('cfgReserve').value,
-        forceSoc: +document.getElementById('cfgForceSoc').value,
-        overDisSoc: +document.getElementById('cfgOverDisSoc').value,
-        recSoc: +document.getElementById('cfgRecSoc').value,
-        maxSoc: +document.getElementById('cfgMaxSoc').value,
-        meter: document.getElementById('cfgMeter').value,
-        smartPort: document.getElementById('cfgSmartPort').value,
-        smartOn: +document.getElementById('cfgSmartOn').value,
-        smartOff: +document.getElementById('cfgSmartOff').value
-      };
-    }
-
-    function updateSummary() {
-      const c = getCurrentConfig();
-      const validBox = document.getElementById('socValidation');
-      const socValid = (c.forceSoc < c.overDisSoc) && (c.overDisSoc < c.recSoc);
-      if (socValid) {
-        validBox.className = 'status-box status-ok';
-        validBox.textContent = `SOC sequence valid: Force Charge (${c.forceSoc}%) < Over Discharge (${c.overDisSoc}%) < Recovery (${c.recSoc}%).`;
-      } else {
-        validBox.className = 'status-box status-err';
-        validBox.textContent = `Invalid SOC rule! Must satisfy: Force Charge SOC < Over Discharge SOC < Recovery SOC.`;
-      }
-
-      const modeWarning = (c.mode === 'Selling first' && (!c.allowExport || c.exportPower === 0))
-        ? '\n⚠️ WARNING: Selling first should not be used when export power is 0.'
-        : '';
-
-      const smartLine = (c.smartPort === 'Genset input' || c.smartPort === 'Smart load output')
-        ? `${c.smartPort} (ON: ${c.smartOn}% | OFF: ${c.smartOff}%)`
-        : c.smartPort;
-
-      document.getElementById('configSummary').textContent =
-`=== Solis S6 Configuration Summary ===
-WIHASO Innovation (Pvt) Ltd. | by Udara Dissanayaka
-
-Inverter Model   : S6-EH1P${c.model}-L-PLUS
-Storage Mode     : ${c.mode}
-Allow Export     : ${c.allowExport ? 'ON' : 'OFF'} (Max: ${c.exportPower}W | Cal: ${c.exportCal}W)
-Grid Charging    : ${c.gridCharge ? 'ON' : 'OFF'}
-Grid Peak Shaving: ${c.peakShaving ? 'ON' : 'OFF'}
-
-Battery Model    : ${c.batType}
-Charge/Discharge : ${c.chgCurr}A / ${c.disCurr}A (Max: ${modelMaxCurr[c.model]}A)
-SOC Limits       : Reserve ${c.reserve}% | Force ${c.forceSoc}% | Over-Dis ${c.overDisSoc}% | Recovery ${c.recSoc}% | Max ${c.maxSoc}%
-
-CT / Meter       : ${c.meter}
-Smart Port       : ${smartLine}${modeWarning}`;
-    }
-
-    function showNotice(msg) {
-      const el = document.getElementById('saveNotice');
-      el.textContent = msg;
-      el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 2500);
-    }
-
-    function saveConfig() {
-      localStorage.setItem('solis_s6_cfg', JSON.stringify(getCurrentConfig()));
-      showNotice('Settings saved locally in your browser!');
-    }
-
-    function loadConfig() {
-      const raw = localStorage.getItem('solis_s6_cfg');
-      if (!raw) return;
-      try {
-        const c = JSON.parse(raw);
-        document.getElementById('cfgModel').value = c.model || '5K';
-        document.getElementById('cfgMode').value = c.mode || 'Self-use';
-        document.getElementById('cfgExportPower').value = c.exportPower ?? 5000;
-        document.getElementById('cfgExportCal').value = c.exportCal ?? 20;
-        document.getElementById('cfgAllowExport').checked = c.allowExport ?? true;
-        document.getElementById('cfgGridCharge').checked = c.gridCharge ?? false;
-        document.getElementById('cfgPeakShaving').checked = c.peakShaving ?? true;
-        document.getElementById('cfgBatType').value = c.batType || 'PYLON_LV';
-        document.getElementById('cfgChgCurr').value = c.chgCurr ?? 100;
-        document.getElementById('cfgDisCurr').value = c.disCurr ?? 100;
-        document.getElementById('cfgReserve').value = c.reserve ?? 80;
-        document.getElementById('cfgForceSoc').value = c.forceSoc ?? 10;
-        document.getElementById('cfgOverDisSoc').value = c.overDisSoc ?? 20;
-        document.getElementById('cfgRecSoc').value = c.recSoc ?? 30;
-        document.getElementById('cfgMaxSoc').value = c.maxSoc ?? 100;
-        document.getElementById('cfgMeter').value = c.meter || 'CT (ESCT-TA16-100A/50mA | 2000:1 | Forward)';
-        document.getElementById('cfgSmartPort').value = c.smartPort || 'None';
-        document.getElementById('cfgSmartOn').value = c.smartOn ?? 80;
-        document.getElementById('cfgSmartOff').value = c.smartOff ?? 50;
-      } catch (e) {}
-    }
-
-    function resetConfig() {
-      localStorage.removeItem('solis_s6_cfg');
-      location.reload();
-    }
-
-    function copySummary() {
-      const text = document.getElementById('configSummary').textContent;
-      navigator.clipboard.writeText(text).then(() => showNotice('Configuration summary copied to clipboard!'));
-    }
-
-    function renderSpecs() {
-      const m = document.getElementById('modelSelect').value;
-      const d = specsData[m];
-      document.getElementById('specsOutput').innerHTML = `
-        <div class="spec-box"><small>Rec. Max PV Power</small><strong>${d.pvMax}</strong></div>
-        <div class="spec-box"><small>Max DC Input Voltage</small><strong>${d.vMax}</strong></div>
-        <div class="spec-box"><small>MPPT Voltage Range</small><strong>${d.mppt}</strong></div>
-        <div class="spec-box"><small>Max Input Current / Strings</small><strong>${d.pvCurr}</strong></div>
-        <div class="spec-box"><small>Max Charge / Discharge Current</small><strong>${d.batCurr} (40–60V)</strong></div>
-        <div class="spec-box"><small>Rated AC Output (Grid/Backup)</small><strong>${d.acOut}</strong></div>
-        <div class="spec-box"><small>Max AC Passthrough Current</small><strong>${d.passthrough}</strong></div>
-        <div class="spec-box"><small>Weight / Protection</small><strong>${d.weight} | IP66</strong></div>
-      `;
-    }
-
-    function renderFaults() {
-      const q = document.getElementById('faultSearch').value.toLowerCase();
-      const filtered = faultsData.filter(f =>
-        f.code.toLowerCase().includes(q) ||
-        f.desc.toLowerCase().includes(q) ||
-        f.fix.toLowerCase().includes(q)
-      );
-      document.getElementById('faultOutput').innerHTML = filtered.length
-        ? filtered.map(f => `
-            <div class="fault-card">
-              <h3>${f.code} — ${f.desc}</h3>
-              <p><strong>Suggestion:</strong> ${f.fix}</p>
-            </div>
-          `).join('')
-        : '<p>No matching fault codes found.</p>';
-    }
-
-    calculateDesign();
-    loadConfig();
-    syncModelLimits();
-    toggleSmartInputs();
-    updateSummary();
-    renderSpecs();
-    renderFaults();
-  </script>
-</body>
-</html>
+      "8K": { pvMax: "12800 W", vMax: "
