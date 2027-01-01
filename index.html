@@ -13,6 +13,10 @@
       --text: #334155;
       --muted: #64748b;
       --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --err: #b91c1c;
+      --err-bg: #fef2f2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.6; }
@@ -37,12 +41,7 @@
       font-weight: 600;
     }
     .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
     .tab-btn {
       flex: 1;
       min-width: 140px;
@@ -55,50 +54,68 @@
       cursor: pointer;
       transition: 0.2s;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel {
+      display: none;
+      background: var(--card);
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
     }
-    .panel { display: none; background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
     .panel.active { display: block; }
     .form-group { margin-bottom: 1rem; }
-    label { display: block; font-weight: 600; margin-bottom: 0.4rem; color: var(--dark); }
-    select, input[type="text"] {
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.35rem; color: var(--dark); font-size: 0.9rem; }
+    select, input[type="text"], input[type="number"] {
       width: 100%;
-      padding: 0.75rem;
+      padding: 0.65rem 0.75rem;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.95rem;
+      background: #fff;
     }
-    .specs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-top: 1.2rem;
-    }
-    .spec-box {
-      background: #f1f5f9;
-      padding: 1rem;
-      border-radius: 8px;
-      border-left: 4px solid var(--primary);
-    }
+    .checkbox-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+    .checkbox-row label { margin: 0; font-weight: 500; cursor: pointer; }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .spec-box { background: #f1f5f9; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary); }
     .spec-box small { color: var(--muted); display: block; font-size: 0.8rem; }
     .spec-box strong { font-size: 1.1rem; color: var(--dark); }
     table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
     th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: #f1f5f9; color: var(--dark); }
-    .config-section { margin-top: 1.5rem; }
-    .config-section:first-child { margin-top: 0; }
-    .config-section h3 { color: var(--dark); margin-bottom: 0.5rem; border-left: 4px solid var(--primary); padding-left: 0.6rem; }
-    .note-box {
-      background: #fff7ed;
-      border: 1px solid #ffedd5;
-      border-left: 4px solid var(--primary);
-      padding: 0.8rem 1rem;
+    .config-section { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
+    .config-section:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .config-section h3 { color: var(--dark); margin-bottom: 0.8rem; border-left: 4px solid var(--primary); padding-left: 0.6rem; }
+    .status-box { padding: 0.75rem 1rem; border-radius: 8px; font-size: 0.9rem; margin-top: 0.8rem; font-weight: 500; }
+    .status-ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
+    .status-err { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; }
+    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .btn {
+      padding: 0.7rem 1.2rem;
+      border: none;
       border-radius: 8px;
-      margin-top: 0.8rem;
-      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #d95416; }
+    .btn-dark { background: var(--dark); color: #fff; }
+    .btn-dark:hover { background: #0f172a; }
+    .btn-light { background: #e2e8f0; color: var(--dark); }
+    .btn-light:hover { background: #cbd5e1; }
+    pre.summary-out {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+      overflow-x: auto;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
     }
     .fault-card {
       background: #fff7ed;
@@ -123,20 +140,160 @@
 
   <header>
     <h1>Solis S6 Hybrid Inverter Advisor</h1>
-    <p>Technical Reference for S6-EH1P(3-8)K-L-PLUS Single Phase Series</p>
+    <p>Interactive Configurator &amp; Technical Reference — S6-EH1P(3-8)K-L-PLUS Series</p>
     <div class="brand-badge">WIHASO Innovation (Pvt) Ltd. | by Udara Dissanayaka</div>
   </header>
 
   <div class="container">
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('specs', this)">📊 Inverter Specs</button>
-      <button class="tab-btn" onclick="openTab('config', this)">⚙️ Configurations</button>
-      <button class="tab-btn" onclick="openTab('wiring', this)">🔌 Wiring & Pinouts</button>
+      <button class="tab-btn active" onclick="openTab('config', this)">⚙️ Inverter Settings</button>
+      <button class="tab-btn" onclick="openTab('specs', this)">📊 Inverter Specs</button>
+      <button class="tab-btn" onclick="openTab('wiring', this)">🔌 Wiring &amp; Pinouts</button>
       <button class="tab-btn" onclick="openTab('faults', this)">⚠️ Fault Advisor</button>
     </div>
 
+    <!-- INTERACTIVE SETTINGS PANEL -->
+    <div id="config" class="panel active">
+      <div class="config-section">
+        <h3>1. Model &amp; Storage Mode</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cfgModel">Inverter Model</label>
+            <select id="cfgModel" onchange="syncModelLimits(); updateSummary();">
+              <option value="3K">S6-EH1P3K-L-PLUS (3kW | Max 70A)</option>
+              <option value="3.6K">S6-EH1P3.6K-L-PLUS (3.6kW | Max 80A)</option>
+              <option value="4.6K">S6-EH1P4.6K-L-PLUS (4.6kW | Max 105A)</option>
+              <option value="5K" selected>S6-EH1P5K-L-PLUS (5kW | Max 112A)</option>
+              <option value="6K">S6-EH1P6K-L-PLUS (6kW | Max 135A)</option>
+              <option value="8K">S6-EH1P8K-L-PLUS (8kW | Max 190A)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfgMode">Storage Mode (Work Mode)</label>
+            <select id="cfgMode" onchange="updateSummary()">
+              <option value="Self-use">Self-use (Load &gt; Battery &gt; Grid)</option>
+              <option value="Selling first">Selling first (Load &gt; Grid &gt; Battery)</option>
+              <option value="Off grid">Off grid (Load &gt; Battery)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfgExportPower">Max Export Power (W)</label>
+            <input type="number" id="cfgExportPower" value="5000" min="0" step="100" oninput="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgExportCal">Export Calibration (-500 to +500W)</label>
+            <input type="number" id="cfgExportCal" value="20" min="-500" max="500" oninput="updateSummary()" />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfgAllowExport" checked onchange="updateSummary()" />
+            <label for="cfgAllowExport">Allow Export to Grid</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfgGridCharge" onchange="updateSummary()" />
+            <label for="cfgGridCharge">Allow Grid Charging</label>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="cfgPeakShaving" checked onchange="updateSummary()" />
+            <label for="cfgPeakShaving">Enable Grid Peak Shaving</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>2. Battery &amp; SOC Settings</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cfgBatType">Battery Model</label>
+            <select id="cfgBatType" onchange="updateSummary()">
+              <option value="PYLON_LV">PYLON_LV (CAN)</option>
+              <option value="Lithium Battery LV">Lithium Battery LV (Generic CAN)</option>
+              <option value="Dyness LV">Dyness LV (CAN)</option>
+              <option value="B_BOX_LV BYD">B_BOX_LV BYD (CAN)</option>
+              <option value="51.2V Lithium (No COMM)">51.2V Lithium (Without COMM)</option>
+              <option value="48.0V Lithium (No COMM)">48.0V Lithium (Without COMM)</option>
+              <option value="Lead-acid Battery">Lead-acid Battery</option>
+              <option value="No Battery">No Battery</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfgChgCurr">Max Charge Current (A)</label>
+            <input type="number" id="cfgChgCurr" value="100" min="0" max="112" oninput="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgDisCurr">Max Discharge Current (A)</label>
+            <input type="number" id="cfgDisCurr" value="100" min="0" max="112" oninput="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgReserve">Battery Reserve SOC (5–95%)</label>
+            <input type="number" id="cfgReserve" value="80" min="5" max="95" oninput="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgForceSoc">Force Charge SOC (%)</label>
+            <input type="number" id="cfgForceSoc" value="10" min="0" max="100" oninput="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgOverDisSoc">Over Discharge SOC (5–40%)</label>
+            <input type="number" id="cfgOverDisSoc" value="20" min="5" max="40" oninput="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgRecSoc">Recovery SOC (%)</label>
+            <input type="number" id="cfgRecSoc" value="30" min="6" max="60" oninput="updateSummary()" />
+          </div>
+          <div class="form-group">
+            <label for="cfgMaxSoc">Max Charge SOC (%)</label>
+            <input type="number" id="cfgMaxSoc" value="100" min="10" max="100" oninput="updateSummary()" />
+          </div>
+        </div>
+        <div id="socValidation" class="status-box status-ok">SOC sequence valid: Force Charge &lt; Over Discharge &lt; Recovery.</div>
+      </div>
+
+      <div class="config-section">
+        <h3>3. Smart Port &amp; Meter/CT</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cfgMeter">CT / Meter Setting</label>
+            <select id="cfgMeter" onchange="updateSummary()">
+              <option value="CT (ESCT-TA16-100A/50mA | 2000:1 | Forward)">Standard CT (2000:1, Grid, Forward)</option>
+              <option value="Smart Meter (SDM120CTM)">Smart Meter (SDM120CTM via RS485)</option>
+              <option value="No Meter">No Meter (Disable Alarm)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="cfgSmartPort">Smart Port Mode</label>
+            <select id="cfgSmartPort" onchange="toggleSmartInputs(); updateSummary();">
+              <option value="None">Disabled / Not Used</option>
+              <option value="Genset input">Genset Input (Generator)</option>
+              <option value="Smart load output">Smart Load Output</option>
+              <option value="AC couple input">AC Couple Input</option>
+            </select>
+          </div>
+          <div class="form-group" id="smartOnGroup" style="display:none;">
+            <label for="cfgSmartOn">Smart Port ON SOC (%)</label>
+            <input type="number" id="cfgSmartOn" value="80" min="10" max="100" oninput="updateSummary()" />
+          </div>
+          <div class="form-group" id="smartOffGroup" style="display:none;">
+            <label for="cfgSmartOff">Smart Port OFF SOC (%)</label>
+            <input type="number" id="cfgSmartOff" value="50" min="5" max="95" oninput="updateSummary()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>4. Generated Configuration Summary</h3>
+        <pre id="configSummary" class="summary-out"></pre>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveConfig()">💾 Save Settings</button>
+          <button class="btn btn-dark" onclick="copySummary()">📋 Copy Summary</button>
+          <button class="btn btn-light" onclick="resetConfig()">↺ Reset Defaults</button>
+        </div>
+        <div id="saveNotice" class="status-box status-ok" style="display:none;"></div>
+      </div>
+    </div>
+
     <!-- SPECS PANEL -->
-    <div id="specs" class="panel active">
+    <div id="specs" class="panel">
       <div class="form-group">
         <label for="modelSelect">Select Solis Inverter Model:</label>
         <select id="modelSelect" onchange="renderSpecs()">
@@ -151,191 +308,22 @@
       <div id="specsOutput" class="specs-grid"></div>
     </div>
 
-    <!-- CONFIGURATIONS PANEL -->
-    <div id="config" class="panel">
-      <div class="config-section">
-        <h3>1. HMI Quick Setup Sequence</h3>
-        <div class="note-box">
-          <strong>Flow:</strong> Inverter Time → CT/Meter Setting → Grid Code → Storage Mode → Battery Model
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Setting</th>
-              <th>Recommended / Default Values</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>CT / Meter</strong></td>
-              <td>Standard CT: <code>ESCT-TA16-100A/50mA</code> | Location: <strong>Grid side</strong> | Direction: <strong>Forward</strong> | CT Ratio: <strong>2000:1</strong> (Default). Select <em>"No Meter"</em> if not connected to avoid alarms.</td>
-            </tr>
-            <tr>
-              <td><strong>Grid Code</strong></td>
-              <td>Select the grid code matching local utility regulations.</td>
-            </tr>
-            <tr>
-              <td><strong>Battery Model</strong></td>
-              <td>Select exact brand (e.g., <code>PYLON_LV</code>, <code>Dyness LV</code>, <code>B_BOX_LV BYD</code>). If on the compatible list but not shown, select <strong>Lithium Battery LV</strong>.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="config-section">
-        <h3>2. Storage Modes (Work Mode)</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Mode</th>
-              <th>PV Power Priority</th>
-              <th>Key Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Self-use</strong></td>
-              <td>Load &gt; Battery &gt; Grid</td>
-              <td>Best for maximizing self-consumption. Excess PV charges battery first; then exports to grid if <em>Allow Export</em> is ON.</td>
-            </tr>
-            <tr>
-              <td><strong>Selling first</strong></td>
-              <td>Load &gt; Grid &gt; Battery</td>
-              <td>Feeds excess PV to the grid first until export limit is met, then charges battery. <em>Do not use if export limit is 0.</em></td>
-            </tr>
-            <tr>
-              <td><strong>Off grid</strong></td>
-              <td>Load &gt; Battery</td>
-              <td>For areas without grid or disconnected systems. Supplies backup load only.</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="note-box">
-          <strong>Export Calibration:</strong> Range -500W to +500W (Default: 20W) | <strong>Grid Peak Shaving:</strong> Default ON (2× rated power).
-        </div>
-      </div>
-
-      <div class="config-section">
-        <h3>3. Battery SOC & Protection Settings</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Range / Default</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Battery Reserve</strong></td>
-              <td>5–95% (Default: 80%)</td>
-              <td>Stops discharging when SOC drops below this value (keeps reserve for backup).</td>
-            </tr>
-            <tr>
-              <td><strong>Over Discharge SOC</strong></td>
-              <td>5–40% (Default: 20%)</td>
-              <td>Battery stops discharging when SOC reaches this limit.</td>
-            </tr>
-            <tr>
-              <td><strong>Recovery SOC</strong></td>
-              <td>Over Discharge +1% to +20%</td>
-              <td>Battery resumes discharging once SOC reaches this value.</td>
-            </tr>
-            <tr>
-              <td><strong>Max Charge SOC</strong></td>
-              <td>Default: 100%</td>
-              <td>Maximum SOC the battery will charge up to.</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="note-box">
-          <strong>Important Rule:</strong> <code>Force Charge SOC &lt; Over Discharge SOC &lt; Recovery SOC</code> (otherwise settings may return an error).
-        </div>
-      </div>
-
-      <div class="config-section">
-        <h3>4. Smart Port & Parallel System</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Configuration Guide</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Smart Port: Genset</strong></td>
-              <td>Select <em>Genset input</em>. Set Auto ON/OFF SOC thresholds (uses dry contact G-V Pin 3 &amp; 4).</td>
-            </tr>
-            <tr>
-              <td><strong>Smart Port: Smart Load</strong></td>
-              <td>Select <em>Smart load output</em>. Disconnects non-critical loads when battery SOC drops to OFF limit.</td>
-            </tr>
-            <tr>
-              <td><strong>Smart Port: AC Couple</strong></td>
-              <td>Select <em>AC couple input</em> for upgrading existing grid-tied PV inverters (uses Freq-Watt control).</td>
-            </tr>
-            <tr>
-              <td><strong>Parallel System (Max 6)</strong></td>
-              <td>First inverter = <strong>Master (ID: 1)</strong>. Others = Slave (ID: 2, 3...). Select Single-phase or Three-phase (L1/L2/L3). DIP switch 1/2 enabled at first &amp; last unit.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
     <!-- WIRING PANEL -->
     <div id="wiring" class="panel">
-      <h2>Essential Wiring & Communication Guide</h2>
+      <h2>Essential Wiring &amp; Communication Guide</h2>
       <table>
         <thead>
-          <tr>
-            <th>Connection</th>
-            <th>Port / Terminal</th>
-            <th>Specification / Pinout</th>
-          </tr>
+          <tr><th>Connection</th><th>Port / Terminal</th><th>Specification / Pinout</th></tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>CT Sensor</strong></td>
-            <td>COM3 → 12-Pin Block</td>
-            <td>Pin 1: White (S1), Pin 2: Black (S2). Arrow must point to <strong>Grid</strong>.</td>
-          </tr>
-          <tr>
-            <td><strong>Lithium BMS (CAN)</strong></td>
-            <td>COM1/2 → BMS (RJ45)</td>
-            <td>EIA/TIA 568B: Pin 4 = Blue (CAN-H), Pin 5 = Blue/White (CAN-L).</td>
-          </tr>
-          <tr>
-            <td><strong>Smart Meter (RS485)</strong></td>
-            <td>COM1/2 → Meter (RJ45)</td>
-            <td>Pin 1 = Orange/White (RS485A), Pin 2 = Orange (RS485B).</td>
-          </tr>
-          <tr>
-            <td><strong>RS485 (Modbus RTU)</strong></td>
-            <td>COM1/2 → RS485 (RJ45)</td>
-            <td>Pin 5 = Blue/White (RS485A), Pin 4 = Blue (RS485B).</td>
-          </tr>
-          <tr>
-            <td><strong>Battery Cable</strong></td>
-            <td>BAT+ / BAT-</td>
-            <td>3–6K: 2AWG (R38-8) | 8K: 1AWG (R60-8) | Fuse: 70V/300A (Rec. Breaker: 300A).</td>
-          </tr>
-          <tr>
-            <td><strong>PV Cable</strong></td>
-            <td>PV1 / PV2 (MC4)</td>
-            <td>4.0–6.0 mm² (12–10AWG). Strip length: 7 ± 0.5 mm.</td>
-          </tr>
-          <tr>
-            <td><strong>AC Grid / Backup</strong></td>
-            <td>Terminal Block</td>
-            <td>Grid: 8–6AWG | Backup/Gen: 10–6AWG | Torque: 4–5 N·m | Breaker: 2P 100A Type C.</td>
-          </tr>
-          <tr>
-            <td><strong>Generator Dry Contact</strong></td>
-            <td>12-Pin Block (G-V)</td>
-            <td>Pin 3 &amp; Pin 4 (Open = Off, Short = Start Generator).</td>
-          </tr>
+          <tr><td><strong>CT Sensor</strong></td><td>COM3 → 12-Pin Block</td><td>Pin 1: White (S1), Pin 2: Black (S2). Arrow must point to <strong>Grid</strong>.</td></tr>
+          <tr><td><strong>Lithium BMS (CAN)</strong></td><td>COM1/2 → BMS (RJ45)</td><td>EIA/TIA 568B: Pin 4 = Blue (CAN-H), Pin 5 = Blue/White (CAN-L).</td></tr>
+          <tr><td><strong>Smart Meter (RS485)</strong></td><td>COM1/2 → Meter (RJ45)</td><td>Pin 1 = Orange/White (RS485A), Pin 2 = Orange (RS485B).</td></tr>
+          <tr><td><strong>RS485 (Modbus RTU)</strong></td><td>COM1/2 → RS485 (RJ45)</td><td>Pin 5 = Blue/White (RS485A), Pin 4 = Blue (RS485B).</td></tr>
+          <tr><td><strong>Battery Cable</strong></td><td>BAT+ / BAT-</td><td>3–6K: 2AWG (R38-8) | 8K: 1AWG (R60-8) | Fuse: 70V/300A (Rec. Breaker: 300A).</td></tr>
+          <tr><td><strong>PV Cable</strong></td><td>PV1 / PV2 (MC4)</td><td>4.0–6.0 mm² (12–10AWG). Strip length: 7 ± 0.5 mm.</td></tr>
+          <tr><td><strong>AC Grid / Backup</strong></td><td>Terminal Block</td><td>Grid: 8–6AWG | Backup/Gen: 10–6AWG | Torque: 4–5 N·m | Breaker: 2P 100A Type C.</td></tr>
+          <tr><td><strong>Generator Dry Contact</strong></td><td>12-Pin Block (G-V)</td><td>Pin 3 &amp; Pin 4 (Open = Off, Short = Start Generator).</td></tr>
         </tbody>
       </table>
     </div>
@@ -356,6 +344,7 @@
   </footer>
 
   <script>
+    const modelMaxCurr = { "3K": 70, "3.6K": 80, "4.6K": 105, "5K": 112, "6K": 135, "8K": 190 };
     const specsData = {
       "3K": { pvMax: "4800 W", vMax: "500 V", mppt: "90–435 V (Full: 150–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "70 A", acOut: "3 kW (13.7A / 13.1A)", passthrough: "35.0 A", weight: "21.6 kg" },
       "3.6K": { pvMax: "5760 W", vMax: "500 V", mppt: "90–435 V (Full: 180–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "80 A", acOut: "3.6 kW (16.4A / 15.7A)", passthrough: "35.0 A", weight: "21.6 kg" },
@@ -386,6 +375,134 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
+    }
+
+    function syncModelLimits() {
+      const m = document.getElementById('cfgModel').value;
+      const maxA = modelMaxCurr[m];
+      const chg = document.getElementById('cfgChgCurr');
+      const dis = document.getElementById('cfgDisCurr');
+      chg.max = maxA; dis.max = maxA;
+      if (+chg.value > maxA) chg.value = maxA;
+      if (+dis.value > maxA) dis.value = maxA;
+    }
+
+    function toggleSmartInputs() {
+      const mode = document.getElementById('cfgSmartPort').value;
+      const show = (mode === 'Genset input' || mode === 'Smart load output');
+      document.getElementById('smartOnGroup').style.display = show ? 'block' : 'none';
+      document.getElementById('smartOffGroup').style.display = show ? 'block' : 'none';
+    }
+
+    function getCurrentConfig() {
+      return {
+        model: document.getElementById('cfgModel').value,
+        mode: document.getElementById('cfgMode').value,
+        exportPower: +document.getElementById('cfgExportPower').value,
+        exportCal: +document.getElementById('cfgExportCal').value,
+        allowExport: document.getElementById('cfgAllowExport').checked,
+        gridCharge: document.getElementById('cfgGridCharge').checked,
+        peakShaving: document.getElementById('cfgPeakShaving').checked,
+        batType: document.getElementById('cfgBatType').value,
+        chgCurr: +document.getElementById('cfgChgCurr').value,
+        disCurr: +document.getElementById('cfgDisCurr').value,
+        reserve: +document.getElementById('cfgReserve').value,
+        forceSoc: +document.getElementById('cfgForceSoc').value,
+        overDisSoc: +document.getElementById('cfgOverDisSoc').value,
+        recSoc: +document.getElementById('cfgRecSoc').value,
+        maxSoc: +document.getElementById('cfgMaxSoc').value,
+        meter: document.getElementById('cfgMeter').value,
+        smartPort: document.getElementById('cfgSmartPort').value,
+        smartOn: +document.getElementById('cfgSmartOn').value,
+        smartOff: +document.getElementById('cfgSmartOff').value
+      };
+    }
+
+    function updateSummary() {
+      const c = getCurrentConfig();
+      const validBox = document.getElementById('socValidation');
+      const socValid = (c.forceSoc < c.overDisSoc) && (c.overDisSoc < c.recSoc);
+      if (socValid) {
+        validBox.className = 'status-box status-ok';
+        validBox.textContent = `SOC sequence valid: Force Charge (${c.forceSoc}%) < Over Discharge (${c.overDisSoc}%) < Recovery (${c.recSoc}%).`;
+      } else {
+        validBox.className = 'status-box status-err';
+        validBox.textContent = `Invalid SOC rule! Must satisfy: Force Charge SOC < Over Discharge SOC < Recovery SOC.`;
+      }
+
+      const modeWarning = (c.mode === 'Selling first' && (!c.allowExport || c.exportPower === 0))
+        ? '\n⚠️ WARNING: Selling first should not be used when export power is 0.'
+        : '';
+
+      const smartLine = (c.smartPort === 'Genset input' || c.smartPort === 'Smart load output')
+        ? `${c.smartPort} (ON: ${c.smartOn}% | OFF: ${c.smartOff}%)`
+        : c.smartPort;
+
+      document.getElementById('configSummary').textContent =
+`=== Solis S6 Configuration Summary ===
+WIHASO Innovation (Pvt) Ltd. | by Udara Dissanayaka
+
+Inverter Model   : S6-EH1P${c.model}-L-PLUS
+Storage Mode     : ${c.mode}
+Allow Export     : ${c.allowExport ? 'ON' : 'OFF'} (Max: ${c.exportPower}W | Cal: ${c.exportCal}W)
+Grid Charging    : ${c.gridCharge ? 'ON' : 'OFF'}
+Grid Peak Shaving: ${c.peakShaving ? 'ON' : 'OFF'}
+
+Battery Model    : ${c.batType}
+Charge/Discharge : ${c.chgCurr}A / ${c.disCurr}A (Max: ${modelMaxCurr[c.model]}A)
+SOC Limits       : Reserve ${c.reserve}% | Force ${c.forceSoc}% | Over-Dis ${c.overDisSoc}% | Recovery ${c.recSoc}% | Max ${c.maxSoc}%
+
+CT / Meter       : ${c.meter}
+Smart Port       : ${smartLine}${modeWarning}`;
+    }
+
+    function showNotice(msg) {
+      const el = document.getElementById('saveNotice');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 2500);
+    }
+
+    function saveConfig() {
+      localStorage.setItem('solis_s6_cfg', JSON.stringify(getCurrentConfig()));
+      showNotice('Settings saved locally in your browser!');
+    }
+
+    function loadConfig() {
+      const raw = localStorage.getItem('solis_s6_cfg');
+      if (!raw) return;
+      try {
+        const c = JSON.parse(raw);
+        document.getElementById('cfgModel').value = c.model || '5K';
+        document.getElementById('cfgMode').value = c.mode || 'Self-use';
+        document.getElementById('cfgExportPower').value = c.exportPower ?? 5000;
+        document.getElementById('cfgExportCal').value = c.exportCal ?? 20;
+        document.getElementById('cfgAllowExport').checked = c.allowExport ?? true;
+        document.getElementById('cfgGridCharge').checked = c.gridCharge ?? false;
+        document.getElementById('cfgPeakShaving').checked = c.peakShaving ?? true;
+        document.getElementById('cfgBatType').value = c.batType || 'PYLON_LV';
+        document.getElementById('cfgChgCurr').value = c.chgCurr ?? 100;
+        document.getElementById('cfgDisCurr').value = c.disCurr ?? 100;
+        document.getElementById('cfgReserve').value = c.reserve ?? 80;
+        document.getElementById('cfgForceSoc').value = c.forceSoc ?? 10;
+        document.getElementById('cfgOverDisSoc').value = c.overDisSoc ?? 20;
+        document.getElementById('cfgRecSoc').value = c.recSoc ?? 30;
+        document.getElementById('cfgMaxSoc').value = c.maxSoc ?? 100;
+        document.getElementById('cfgMeter').value = c.meter || 'CT (ESCT-TA16-100A/50mA | 2000:1 | Forward)';
+        document.getElementById('cfgSmartPort').value = c.smartPort || 'None';
+        document.getElementById('cfgSmartOn').value = c.smartOn ?? 80;
+        document.getElementById('cfgSmartOff').value = c.smartOff ?? 50;
+      } catch (e) {}
+    }
+
+    function resetConfig() {
+      localStorage.removeItem('solis_s6_cfg');
+      location.reload();
+    }
+
+    function copySummary() {
+      const text = document.getElementById('configSummary').textContent;
+      navigator.clipboard.writeText(text).then(() => showNotice('Configuration summary copied to clipboard!'));
     }
 
     function renderSpecs() {
@@ -420,6 +537,10 @@
         : '<p>No matching fault codes found.</p>';
     }
 
+    loadConfig();
+    syncModelLimits();
+    toggleSmartInputs();
+    updateSummary();
     renderSpecs();
     renderFaults();
   </script>
