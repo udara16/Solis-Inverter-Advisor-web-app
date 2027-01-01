@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solis S6 Hybrid Inverter Advisor | WIHASO Innovation</title>
+  <style>
+    :root {
+      --primary: #f26522;
+      --dark: #1e293b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header {
+      background: linear-gradient(135deg, var(--dark), #0f172a);
+      color: #fff;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 4px solid var(--primary);
+    }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    header p { color: #cbd5e1; font-size: 0.95rem; }
+    .brand-badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      background: rgba(242, 101, 34, 0.2);
+      border: 1px solid var(--primary);
+      color: #fed7aa;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--dark);
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .panel { display: none; background: var(--card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .panel.active { display: block; }
+    .form-group { margin-bottom: 1rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.4rem; color: var(--dark); }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+    .spec-box {
+      background: #f1f5f9;
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+    }
+    .spec-box small { color: var(--muted); display: block; font-size: 0.8rem; }
+    .spec-box strong { font-size: 1.1rem; color: var(--dark); }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; color: var(--dark); }
+    .fault-card {
+      background: #fff7ed;
+      border: 1px solid #ffedd5;
+      border-left: 4px solid var(--primary);
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.8rem;
+    }
+    .fault-card h3 { color: #c2410c; font-size: 1rem; margin-bottom: 0.25rem; }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Solis S6 Hybrid Inverter Advisor</h1>
+    <p>Technical Reference for S6-EH1P(3-8)K-L-PLUS Single Phase Series</p>
+    <div class="brand-badge">WIHASO Innovation (Pvt) Ltd. | by Udara Dissanayaka</div>
+  </header>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('specs', this)">📊 Inverter Specs</button>
+      <button class="tab-btn" onclick="openTab('wiring', this)">🔌 Wiring & Pinouts</button>
+      <button class="tab-btn" onclick="openTab('faults', this)">⚠️ Fault Advisor</button>
+    </div>
+
+    <!-- SPECS PANEL -->
+    <div id="specs" class="panel active">
+      <div class="form-group">
+        <label for="modelSelect">Select Solis Inverter Model:</label>
+        <select id="modelSelect" onchange="renderSpecs()">
+          <option value="3K">S6-EH1P3K-L-PLUS (3kW)</option>
+          <option value="3.6K">S6-EH1P3.6K-L-PLUS (3.6kW)</option>
+          <option value="4.6K">S6-EH1P4.6K-L-PLUS (4.6kW)</option>
+          <option value="5K" selected>S6-EH1P5K-L-PLUS (5kW)</option>
+          <option value="6K">S6-EH1P6K-L-PLUS (6kW)</option>
+          <option value="8K">S6-EH1P8K-L-PLUS (8kW)</option>
+        </select>
+      </div>
+      <div id="specsOutput" class="specs-grid"></div>
+    </div>
+
+    <!-- WIRING PANEL -->
+    <div id="wiring" class="panel">
+      <h2>Essential Wiring & Communication Guide</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Connection</th>
+            <th>Port / Terminal</th>
+            <th>Specification / Pinout</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CT Sensor</strong></td>
+            <td>COM3 → 12-Pin Block</td>
+            <td>Pin 1: White (S1), Pin 2: Black (S2). Arrow must point to <strong>Grid</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Lithium BMS (CAN)</strong></td>
+            <td>COM1/2 → BMS (RJ45)</td>
+            <td>EIA/TIA 568B: Pin 4 = Blue (CAN-H), Pin 5 = Blue/White (CAN-L).</td>
+          </tr>
+          <tr>
+            <td><strong>Smart Meter (RS485)</strong></td>
+            <td>COM1/2 → Meter (RJ45)</td>
+            <td>Pin 1 = Orange/White (RS485A), Pin 2 = Orange (RS485B).</td>
+          </tr>
+          <tr>
+            <td><strong>RS485 (Modbus RTU)</strong></td>
+            <td>COM1/2 → RS485 (RJ45)</td>
+            <td>Pin 5 = Blue/White (RS485A), Pin 4 = Blue (RS485B).</td>
+          </tr>
+          <tr>
+            <td><strong>Battery Cable</strong></td>
+            <td>BAT+ / BAT-</td>
+            <td>3–6K: 2AWG (R38-8) | 8K: 1AWG (R60-8) | Fuse: 70V/300A (Rec. Breaker: 300A).</td>
+          </tr>
+          <tr>
+            <td><strong>PV Cable</strong></td>
+            <td>PV1 / PV2 (MC4)</td>
+            <td>4.0–6.0 mm² (12–10AWG). Strip length: 7 ± 0.5 mm.</td>
+          </tr>
+          <tr>
+            <td><strong>AC Grid / Backup</strong></td>
+            <td>Terminal Block</td>
+            <td>Grid: 8–6AWG | Backup/Gen: 10–6AWG | Torque: 4–5 N·m | Breaker: 2P 100A Type C.</td>
+          </tr>
+          <tr>
+            <td><strong>Generator Dry Contact</strong></td>
+            <td>12-Pin Block (G-V)</td>
+            <td>Pin 3 & Pin 4 (Open = Off, Short = Start Generator).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FAULTS PANEL -->
+    <div id="faults" class="panel">
+      <div class="form-group">
+        <label for="faultSearch">Search Alarm / Fault Code (e.g., CAN, OV-G, Battery, Arc):</label>
+        <input type="text" id="faultSearch" placeholder="Type fault name or description..." oninput="renderFaults()" />
+      </div>
+      <div id="faultOutput"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>WIHASO Innovation (Pvt) Ltd.</strong> &mdash; Developed by <strong>Udara Dissanayaka</strong></p>
+    <p>Based on Solis S6-EH1P(3-8)K-L-PLUS User Manual (V1.0, 08/2024)</p>
+  </footer>
+
+  <script>
+    const specsData = {
+      "3K": { pvMax: "4800 W", vMax: "500 V", mppt: "90–435 V (Full: 150–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "70 A", acOut: "3 kW (13.7A / 13.1A)", passthrough: "35.0 A", weight: "21.6 kg" },
+      "3.6K": { pvMax: "5760 W", vMax: "500 V", mppt: "90–435 V (Full: 180–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "80 A", acOut: "3.6 kW (16.4A / 15.7A)", passthrough: "35.0 A", weight: "21.6 kg" },
+      "4.6K": { pvMax: "7360 W", vMax: "500 V", mppt: "90–435 V (Full: 250–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "105 A", acOut: "4.6 kW (20.9A / 20.0A)", passthrough: "40.0 A", weight: "21.6 kg" },
+      "5K": { pvMax: "8000 W", vMax: "500 V", mppt: "90–435 V (Full: 250–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "112 A", acOut: "5 kW (22.8A / 21.8A)", passthrough: "40.0 A", weight: "21.6 kg" },
+      "6K": { pvMax: "9600 W", vMax: "500 V", mppt: "90–435 V (Full: 300–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "135 A", acOut: "6 kW (27.3A / 26.1A)", passthrough: "40.0 A", weight: "21.6 kg" },
+      "8K": { pvMax: "12800 W", vMax: "500 V", mppt: "90–435 V (Full: 200–435 V)", pvCurr: "32A / 32A (2/4 Strings)", batCurr: "190 A", acOut: "8 kW (36.4A / 34.8A)", passthrough: "50.0 A", weight: "22.2 kg" }
+    };
+
+    const faultsData = [
+      { code: "CAN Fail", desc: "Lost CAN communication between inverter and battery.", fix: "Check CAN cable condition, ensure it's plugged into the BMS port on both sides, and verify pinout (Pin 4 CAN-H, Pin 5 CAN-L)." },
+      { code: "BatName-FAIL", desc: "Wrong battery brand selection.", fix: "Confirm the selected battery model in Battery Setting matches your actual battery nameplate." },
+      { code: "NO-Battery", desc: "Battery is not connected.", fix: "Check battery power cables, breaker status, and measure voltage at the plug. Select 'No Battery' if operating without one." },
+      { code: "NO-Grid", desc: "Grid power is not detected.", fix: "Confirm whether the utility grid is down and check AC cable/breaker connections." },
+      { code: "OV-G-V01 / UN-G-V01", desc: "Grid voltage exceeds upper or lower limit.", fix: "Check if the power grid is abnormal, verify AC connections, and restart the system." },
+      { code: "OV-G-F01 / UN-G-F01", desc: "Grid frequency exceeds upper or lower limit.", fix: "Check utility grid stability and AC breaker wiring. Restart if needed." },
+      { code: "Over-Load", desc: "Backup load overload fault.", fix: "Reduce backup loads or remove high-inrush inductive loads connected to the backup port." },
+      { code: "OV-Vbatt / UN-Vbatt", desc: "Battery overvoltage or undervoltage detected.", fix: "Verify battery voltage (40–60V range) at the inverter terminals. Restart or contact battery manufacturer." },
+      { code: "OV-DC01 / OV-DC02", desc: "DC 1 or DC 2 input overvoltage.", fix: "Check if the PV string open-circuit voltage exceeds 500V max limit." },
+      { code: "OV-TEM", desc: "Module over temperature.", fix: "Check heatsink cleanliness, ambient temperature (max 60°C), and proper mounting clearances." },
+      { code: "PV ISO-PRO01 / 02", desc: "PV negative or positive ground fault.", fix: "Check PV string insulation and inspect DC cables for damage or moisture." },
+      { code: "ARC-FAULT (1041)", desc: "AFCI arc fault detected.", fix: "Turn off safely and verify all PV DC connections/MC4 plugs are tight and undamaged." },
+      { code: "LmtByEPM", desc: "Output power is limited by EPM/Meter.", fix: "Check export limit settings, meter/CT direction (arrow to grid), or external 3rd-party control." }
+    ];
+
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function renderSpecs() {
+      const m = document.getElementById('modelSelect').value;
+      const d = specsData[m];
+      document.getElementById('specsOutput').innerHTML = `
+        <div class="spec-box"><small>Rec. Max PV Power</small><strong>${d.pvMax}</strong></div>
+        <div class="spec-box"><small>Max DC Input Voltage</small><strong>${d.vMax}</strong></div>
+        <div class="spec-box"><small>MPPT Voltage Range</small><strong>${d.mppt}</strong></div>
+        <div class="spec-box"><small>Max Input Current / Strings</small><strong>${d.pvCurr}</strong></div>
+        <div class="spec-box"><small>Max Charge / Discharge Current</small><strong>${d.batCurr} (40–60V)</strong></div>
+        <div class="spec-box"><small>Rated AC Output (Grid/Backup)</small><strong>${d.acOut}</strong></div>
+        <div class="spec-box"><small>Max AC Passthrough Current</small><strong>${d.passthrough}</strong></div>
+        <div class="spec-box"><small>Weight / Protection</small><strong>${d.weight} | IP66</strong></div>
+      `;
+    }
+
+    function renderFaults() {
+      const q = document.getElementById('faultSearch').value.toLowerCase();
+      const filtered = faultsData.filter(f =>
+        f.code.toLowerCase().includes(q) ||
+        f.desc.toLowerCase().includes(q) ||
+        f.fix.toLowerCase().includes(q)
+      );
+      document.getElementById('faultOutput').innerHTML = filtered.length
+        ? filtered.map(f => `
+            <div class="fault-card">
+              <h3>${f.code} — ${f.desc}</h3>
+              <p><strong>Suggestion:</strong> ${f.fix}</p>
+            </div>
+          `).join('')
+        : '<p>No matching fault codes found.</p>';
+    }
+
+    renderSpecs();
+    renderFaults();
+  </script>
+</body>
+</html>
