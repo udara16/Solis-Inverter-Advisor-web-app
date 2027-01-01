@@ -40,12 +40,12 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
-    .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+    .container { max-width: 1050px; margin: 2rem auto; padding: 0 1rem; }
     .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
     .tab-btn {
       flex: 1;
-      min-width: 140px;
-      padding: 0.8rem 1rem;
+      min-width: 130px;
+      padding: 0.75rem 0.8rem;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--dark);
@@ -53,6 +53,7 @@
       border-radius: 8px;
       cursor: pointer;
       transition: 0.2s;
+      font-size: 0.92rem;
     }
     .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
     .panel {
@@ -65,7 +66,7 @@
     }
     .panel.active { display: block; }
     .form-group { margin-bottom: 1rem; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
     label { display: block; font-weight: 600; margin-bottom: 0.35rem; color: var(--dark); font-size: 0.9rem; }
     select, input[type="text"], input[type="number"] {
       width: 100%;
@@ -78,12 +79,12 @@
     .checkbox-row { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
     .checkbox-row input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
     .checkbox-row label { margin: 0; font-weight: 500; cursor: pointer; }
-    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-top: 1.2rem; }
     .spec-box { background: #f1f5f9; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary); }
     .spec-box small { color: var(--muted); display: block; font-size: 0.8rem; }
     .spec-box strong { font-size: 1.1rem; color: var(--dark); }
-    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.95rem; }
-    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: #f1f5f9; color: var(--dark); }
     .config-section { margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border); }
     .config-section:first-child { margin-top: 0; padding-top: 0; border-top: none; }
@@ -126,6 +127,7 @@
       margin-bottom: 0.8rem;
     }
     .fault-card h3 { color: #c2410c; font-size: 1rem; margin-bottom: 0.25rem; }
+    .print-header { display: none; }
     footer {
       text-align: center;
       padding: 2rem 1rem;
@@ -134,26 +136,130 @@
       margin-top: 2rem;
       border-top: 1px solid var(--border);
     }
+
+    @media print {
+      body { background: #fff; }
+      header, .tabs, .no-print, footer { display: none !important; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .panel { display: none !important; border: none; box-shadow: none; padding: 0; }
+      #design { display: block !important; }
+      .print-header {
+        display: block !important;
+        border-bottom: 3px solid var(--primary);
+        padding-bottom: 0.8rem;
+        margin-bottom: 1rem;
+      }
+      .print-header h2 { color: var(--dark); font-size: 1.4rem; }
+      .print-header p { color: var(--muted); font-size: 0.9rem; }
+      .spec-box { border: 1px solid #cbd5e1; border-left: 4px solid var(--primary); }
+    }
   </style>
 </head>
 <body>
 
   <header>
     <h1>Solis S6 Hybrid Inverter Advisor</h1>
-    <p>Interactive Configurator &amp; Technical Reference — S6-EH1P(3-8)K-L-PLUS Series</p>
+    <p>System Design, BOM Export, Configurator &amp; Technical Reference — S6-EH1P(3-8)K-L-PLUS</p>
     <div class="brand-badge">WIHASO Innovation (Pvt) Ltd. | by Udara Dissanayaka</div>
   </header>
 
   <div class="container">
     <div class="tabs">
-      <button class="tab-btn active" onclick="openTab('config', this)">⚙️ Inverter Settings</button>
+      <button class="tab-btn active" onclick="openTab('design', this)">📐 System Design &amp; BOM</button>
+      <button class="tab-btn" onclick="openTab('config', this)">⚙️ Inverter Settings</button>
       <button class="tab-btn" onclick="openTab('specs', this)">📊 Inverter Specs</button>
       <button class="tab-btn" onclick="openTab('wiring', this)">🔌 Wiring &amp; Pinouts</button>
       <button class="tab-btn" onclick="openTab('faults', this)">⚠️ Fault Advisor</button>
     </div>
 
+    <!-- SYSTEM DESIGN & BOM PANEL -->
+    <div id="design" class="panel active">
+      <div class="print-header">
+        <h2>WIHASO Innovation (Pvt) Ltd. — Solar System Design &amp; BOM</h2>
+        <p>Prepared using Solis S6 Hybrid Inverter Advisor | by Udara Dissanayaka</p>
+        <p id="printMeta" style="margin-top:0.3rem; color:#0f172a; font-weight:600;"></p>
+      </div>
+
+      <div class="config-section no-print">
+        <h3>1. Project &amp; Load Inputs</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="desCustomer">Customer / Project Name</label>
+            <input type="text" id="desCustomer" placeholder="e.g., Mr. Perera - Anuradhapura" value="Residential Hybrid Project" oninput="calculateDesign()" />
+          </div>
+          <div class="form-group">
+            <label for="desMonthlyKwh">Monthly Electricity Usage (kWh/Units)</label>
+            <input type="number" id="desMonthlyKwh" value="600" min="50" step="10" oninput="calculateDesign()" />
+          </div>
+          <div class="form-group">
+            <label for="desSunHours">Peak Sun Hours (hrs/day)</label>
+            <input type="number" id="desSunHours" value="4.5" min="2" max="8" step="0.1" oninput="calculateDesign()" />
+          </div>
+          <div class="form-group">
+            <label for="desPanelW">Solar Panel Wattage (W)</label>
+            <select id="desPanelW" onchange="calculateDesign()">
+              <option value="450">450W</option>
+              <option value="550" selected>550W</option>
+              <option value="580">580W</option>
+              <option value="600">600W</option>
+              <option value="650">650W</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="desBackupKwh">Desired Battery Storage (kWh)</label>
+            <select id="desBackupKwh" onchange="calculateDesign()">
+              <option value="0">No Battery (Grid-ready)</option>
+              <option value="5.12">5.12 kWh (48V/51.2V 100Ah)</option>
+              <option value="10.24" selected>10.24 kWh (2× 5.12kWh)</option>
+              <option value="15.36">15.36 kWh (3× 5.12kWh)</option>
+              <option value="20.48">20.48 kWh (4× 5.12kWh)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="desInverterOverride">Inverter Model Selection</label>
+            <select id="desInverterOverride" onchange="calculateDesign()">
+              <option value="auto" selected>Auto-Recommend Best Fit</option>
+              <option value="3K">S6-EH1P3K-L-PLUS (3kW)</option>
+              <option value="3.6K">S6-EH1P3.6K-L-PLUS (3.6kW)</option>
+              <option value="4.6K">S6-EH1P4.6K-L-PLUS (4.6kW)</option>
+              <option value="5K">S6-EH1P5K-L-PLUS (5kW)</option>
+              <option value="6K">S6-EH1P6K-L-PLUS (6kW)</option>
+              <option value="8K">S6-EH1P8K-L-PLUS (8kW)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <h3>2. Recommended System Summary</h3>
+        <div id="designSummary" class="specs-grid"></div>
+        <div id="designWarning" class="status-box status-ok"></div>
+      </div>
+
+      <div class="config-section">
+        <h3>3. Bill of Materials (BOM)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:6%;">#</th>
+              <th style="width:32%;">Item / Description</th>
+              <th style="width:34%;">Specification (Solis S6 Manual Ref)</th>
+              <th style="width:12%;">Qty</th>
+              <th style="width:16%;">Unit</th>
+            </tr>
+          </thead>
+          <tbody id="bomTableBody"></tbody>
+        </table>
+        <div class="btn-row no-print">
+          <button class="btn btn-primary" onclick="exportBomPdf()">📄 Export BOM as PDF</button>
+          <button class="btn btn-dark" onclick="copyBomText()">📋 Copy BOM Text</button>
+        </div>
+        <div id="bomNotice" class="status-box status-ok no-print" style="display:none;"></div>
+      </div>
+    </div>
+
     <!-- INTERACTIVE SETTINGS PANEL -->
-    <div id="config" class="panel active">
+    <div id="config" class="panel">
       <div class="config-section">
         <h3>1. Model &amp; Storage Mode</h3>
         <div class="form-grid">
@@ -345,6 +451,9 @@
 
   <script>
     const modelMaxCurr = { "3K": 70, "3.6K": 80, "4.6K": 105, "5K": 112, "6K": 135, "8K": 190 };
+    const modelMaxPv = { "3K": 4800, "3.6K": 5760, "4.6K": 7360, "5K": 8000, "6K": 9600, "8K": 12800 };
+    const modelStrings = { "3K": 2, "3.6K": 2, "4.6K": 2, "5K": 2, "6K": 2, "8K": 4 };
+
     const specsData = {
       "3K": { pvMax: "4800 W", vMax: "500 V", mppt: "90–435 V (Full: 150–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "70 A", acOut: "3 kW (13.7A / 13.1A)", passthrough: "35.0 A", weight: "21.6 kg" },
       "3.6K": { pvMax: "5760 W", vMax: "500 V", mppt: "90–435 V (Full: 180–435 V)", pvCurr: "16A / 16A (2/2 Strings)", batCurr: "80 A", acOut: "3.6 kW (16.4A / 15.7A)", passthrough: "35.0 A", weight: "21.6 kg" },
@@ -370,11 +479,117 @@
       { code: "LmtByEPM", desc: "Output power is limited by EPM/Meter.", fix: "Check export limit settings, meter/CT direction (arrow to grid), or external 3rd-party control." }
     ];
 
+    let currentBomRows = [];
+
     function openTab(id, btn) {
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       btn.classList.add('active');
+    }
+
+    function calculateDesign() {
+      const customer = document.getElementById('desCustomer').value.trim() || 'Solar Project';
+      const monthlyKwh = Math.max(50, +document.getElementById('desMonthlyKwh').value || 600);
+      const sunHours = Math.max(2, +document.getElementById('desSunHours').value || 4.5);
+      const panelW = +document.getElementById('desPanelW').value;
+      const batKwh = +document.getElementById('desBackupKwh').value;
+      const override = document.getElementById('desInverterOverride').value;
+
+      const dailyKwh = monthlyKwh / 30;
+      const systemLossFactor = 0.80;
+      const requiredPvW = (dailyKwh / (sunHours * systemLossFactor)) * 1000;
+      const panelCount = Math.ceil(requiredPvW / panelW);
+      const actualPvW = panelCount * panelW;
+      const estMonthlyGen = Math.round((actualPvW / 1000) * sunHours * systemLossFactor * 30);
+
+      let recModel = '8K';
+      if (override !== 'auto') {
+        recModel = override;
+      } else {
+        const order = ['3K', '3.6K', '4.6K', '5K', '6K', '8K'];
+        recModel = order.find(m => actualPvW <= modelMaxPv[m]) || '8K';
+      }
+
+      const maxPvForModel = modelMaxPv[recModel];
+      const maxStr = modelStrings[recModel];
+      const batModules = Math.round(batKwh / 5.12);
+      const batCable = (recModel === '8K') ? '1AWG (OT Terminal R60-8)' : '2AWG (OT Terminal R38-8)';
+      const estPvCableM = Math.max(20, Math.ceil(panelCount * 3.5));
+
+      document.getElementById('printMeta').textContent = `Project: ${customer} | Date: ${new Date().toLocaleDateString()}`;
+
+      document.getElementById('designSummary').innerHTML = `
+        <div class="spec-box"><small>Recommended Inverter</small><strong>S6-EH1P${recModel}-L-PLUS</strong></div>
+        <div class="spec-box"><small>Solar Array Size</small><strong>${(actualPvW/1000).toFixed(2)} kWp (${panelCount}× ${panelW}W)</strong></div>
+        <div class="spec-box"><small>Est. Monthly Generation</small><strong>~${estMonthlyGen} kWh/mo</strong></div>
+        <div class="spec-box"><small>Battery Bank</small><strong>${batKwh > 0 ? batKwh + ' kWh (' + batModules + '× 5.12kWh)' : 'No Battery'}</strong></div>
+        <div class="spec-box"><small>Max PV Input (Model)</small><strong>${maxPvForModel} W (${maxStr} Strings)</strong></div>
+        <div class="spec-box"><small>Battery Cable Size</small><strong>${batCable}</strong></div>
+      `;
+
+      const warnBox = document.getElementById('designWarning');
+      if (actualPvW > maxPvForModel) {
+        warnBox.className = 'status-box status-err';
+        warnBox.textContent = `⚠️ Array (${actualPvW}W) exceeds recommended max PV (${maxPvForModel}W) for S6-EH1P${recModel}-L-PLUS. Consider selecting a larger model or parallel setup.`;
+      } else {
+        warnBox.className = 'status-box status-ok';
+        warnBox.textContent = `✅ Design within S6-EH1P${recModel}-L-PLUS limits (${actualPvW}W ≤ ${maxPvForModel}W max recommended PV).`;
+      }
+
+      currentBomRows = [
+        { item: `Solis Hybrid Inverter`, spec: `S6-EH1P${recModel}-L-PLUS (Single Phase, 40–60V Batt)`, qty: 1, unit: 'Nos' },
+        { item: `Solar PV Modules`, spec: `${panelW}W Mono Half-Cut / Bifacial`, qty: panelCount, unit: 'Nos' },
+        { item: `Mounting Structure`, spec: `Aluminum Rails, Clamps, Brackets & Fasteners`, qty: 1, unit: 'Set' },
+        { item: `PV DC Cable`, spec: `4.0–6.0 mm² (12–10AWG) UV-Resistant Solar Cable`, qty: estPvCableM, unit: 'Meters' },
+        { item: `MC4 DC Connectors`, spec: `Compatible Male/Female Pairs`, qty: maxStr, unit: 'Pairs' },
+        { item: `CT Sensor (Included)`, spec: `ESCT-TA16-100A/50mA (5m Cable, COM3)`, qty: 1, unit: 'Nos' },
+        { item: `AC Grid / Backup Breaker`, spec: `2-Pole 100A Type C (MCB/RCCB per local code)`, qty: 2, unit: 'Nos' },
+        { item: `AC Grid / Backup Cable`, spec: `Grid: 8–6AWG | Backup: 10–6AWG Copper`, qty: 20, unit: 'Meters' },
+        { item: `Earth / Grounding Cable`, spec: `≥ 4mm² Copper with M4 OT Ring Terminal`, qty: 10, unit: 'Meters' }
+      ];
+
+      if (batKwh > 0) {
+        currentBomRows.splice(2, 0,
+          { item: `Lithium Battery Module`, spec: `51.2V 100Ah (5.12kWh) LiFePO4 (CAN/BMS)`, qty: batModules, unit: 'Nos' },
+          { item: `Battery Power Cable`, spec: `${batCable} Red/Black`, qty: 4, unit: 'Meters' },
+          { item: `Battery DC Breaker`, spec: `Recommended 300A DC Breaker (70V/300A Fuse ref)`, qty: 1, unit: 'Nos' },
+          { item: `BMS CAN Comm Cable`, spec: `CAT5/6 RJ45 (Pin 4 CAN-H, Pin 5 CAN-L)`, qty: 1, unit: 'Nos' }
+        );
+      }
+
+      document.getElementById('bomTableBody').innerHTML = currentBomRows.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${r.item}</strong></td>
+          <td>${r.spec}</td>
+          <td>${r.qty}</td>
+          <td>${r.unit}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportBomPdf() {
+      const prevTitle = document.title;
+      const customer = document.getElementById('desCustomer').value.trim().replace(/\s+/g, '_') || 'Solis_BOM';
+      document.title = `${customer}_WIHASO_BOM`;
+      window.print();
+      setTimeout(() => { document.title = prevTitle; }, 500);
+    }
+
+    function copyBomText() {
+      const customer = document.getElementById('desCustomer').value.trim() || 'Solar Project';
+      let txt = `=== WIHASO Innovation (Pvt) Ltd. — BOM ===\n`;
+      txt += `Project: ${customer}\nby Udara Dissanayaka\n\n`;
+      currentBomRows.forEach((r, i) => {
+        txt += `${i + 1}. ${r.item} — ${r.spec} | Qty: ${r.qty} ${r.unit}\n`;
+      });
+      navigator.clipboard.writeText(txt).then(() => {
+        const el = document.getElementById('bomNotice');
+        el.textContent = 'BOM copied to clipboard!';
+        el.style.display = 'block';
+        setTimeout(() => { el.style.display = 'none'; }, 2500);
+      });
     }
 
     function syncModelLimits() {
@@ -537,6 +752,7 @@ Smart Port       : ${smartLine}${modeWarning}`;
         : '<p>No matching fault codes found.</p>';
     }
 
+    calculateDesign();
     loadConfig();
     syncModelLimits();
     toggleSmartInputs();
